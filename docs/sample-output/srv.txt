@@ -1,0 +1,10 @@
+[server] listening on 127.0.0.1:5555
+[server] client connected
+[server] seq=0 sensor=7 value=21.500 status=0
+[server] seq=1 sensor=7 value=21.525 status=0
+[server] seq=2 sensor=7 value=21.550 status=0
+[server] seq=100 sensor=7 value=21.021 status=0
+[server] seq=200 sensor=7 value=21.228 status=0
+[server] seq=300 sensor=7 value=21.825 status=0
+[server] seq=400 sensor=7 value=21.956 status=0
+[server] client disconnected: 500 frames ok, 0 rejected

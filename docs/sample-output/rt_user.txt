@@ -1,0 +1,8 @@
+Scheduling: SCHED_OTHER fallback - SCHED_FIFO not permitted (run as root or grant CAP_SYS_NICE for real-time priorities)
+Memory lock (mlockall): yes
+
+Wake-up latency in microseconds (how late each task woke vs. its release time)
+task              period prio     min     avg     p99      max   jitter  misses
+sensor_1kHz       1000us   80    46.8   157.7  1452.8   5185.7   5138.9  16/1000
+control_200Hz     5000us   60    77.4   194.0  1152.9   3231.0   3153.6   0/200
+telemetry_50Hz   20000us   40    70.5   126.7   936.4    936.4    866.0   0/50

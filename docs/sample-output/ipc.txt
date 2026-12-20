@@ -1,0 +1,3 @@
+IPC over POSIX pipe: producer pid 720 -> consumer pid 718
+received 1000/1000 samples, out-of-order: 0, producer exit code: 0
+transfer latency us: min 14.1  avg 47.6  p99 145.1  max 1605.0

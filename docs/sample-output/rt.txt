@@ -1,0 +1,8 @@
+Scheduling: SCHED_FIFO (real-time priorities active)
+Memory lock (mlockall): yes
+
+Wake-up latency in microseconds (how late each task woke vs. its release time)
+task              period prio     min     avg     p99      max   jitter  misses
+sensor_1kHz       1000us   80    14.3    76.4   615.8   2755.6   2741.2  12/2000
+control_200Hz     5000us   60    39.2   118.5   878.3   1501.8   1462.6   0/400
+telemetry_50Hz   20000us   40    23.4    56.9   151.2    166.3    142.9   0/100

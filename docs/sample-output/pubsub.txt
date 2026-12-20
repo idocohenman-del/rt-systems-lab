@@ -1,0 +1,5 @@
+published 10 samples on topic 'nav/position'
+display (callback, depth 5) received 10 samples
+logger (poll, depth 3) kept 3 samples: #8 #9 #10
+late joiner got 5 historical samples: #6 #7 #8 #9 #10
+type check: topic 'nav/position' already exists with a different type
