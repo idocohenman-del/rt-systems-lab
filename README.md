@@ -2,6 +2,8 @@
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white) ![Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black) ![CMake](https://img.shields.io/badge/build-CMake-064F8C?logo=cmake&logoColor=white) ![Tests](https://img.shields.io/badge/tests-19%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+![Real output of the four demos: periodic task latencies, pipe IPC, TCP round trips and pub-sub](docs/rtlab.png)
+
 A hands-on study project in **real-time and embedded-style software** in modern C++. It has periodic prioritised threads, inter-process communication, framed TCP/IP telemetry, and a DDS-inspired publish-subscribe bus, with unit tests for each part.
 
 It was built to learn the programming model used in mission computers and avionics software. It runs on standard Linux, not on a certified RTOS. See [docs/rtos-notes.md](docs/rtos-notes.md) for how the two differ.
