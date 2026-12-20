@@ -171,4 +171,9 @@ LEARN.md         guided walk-through
 
 - The pub-sub bus is **DDS-inspired**, not a DDS implementation: it has no network discovery and no RTPS.
 - The project runs on Linux, not on VxWorks or INTEGRITY, and has no BSP work. Those are covered as study notes in `docs/rtos-notes.md`.
-- GoogleTest wasn't available in the build environment, so the tests use a small self-written framework with the same style.
+- Tests use a small self-written, GoogleTest-style framework, so the project builds with no external dependencies.
+
+## Author
+
+**Ido Cohen**, B.Sc. Computer Science, College of Law and Business (CLB)
+[GitHub](https://github.com/idocohenman-del) · [LinkedIn](https://linkedin.com/in/ido-cohen220)
