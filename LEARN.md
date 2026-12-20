@@ -143,7 +143,7 @@ The UML class diagram is written in Mermaid, and GitHub draws it automatically. 
 
 ## 6. Unit tests: `tests/`
 
-GoogleTest wasn't available, so `mini_test.hpp` is a ~60-line framework with the same style (`TEST`, `CHECK`, `CHECK_NEAR`). It's wired into CMake's `ctest`. There are 19 tests covering every module, including:
+To keep the project dependency-free, `mini_test.hpp` is a ~60-line framework with the same style (`TEST`, `CHECK`, `CHECK_NEAR`). It's wired into CMake's `ctest`. There are 19 tests covering every module, including:
 
 - timing behaviour: no drift, deadline misses detected,
 - byte-level correctness of the wire format (big-endian, bad magic rejected),
@@ -155,53 +155,29 @@ If you install GoogleTest later (`sudo apt install libgtest-dev`), porting is ea
 
 ---
 
-## 7. Git: how to publish this yourself
+## 7. Git: working on this repo
 
-This folder deliberately has **no git history**. Make the commits yourself, because the history is part of what people look at.
+The project is already on GitHub at https://github.com/idocohenman-del/rt-systems-lab. To work on it from your own computer:
 
 ```bash
+# 1. Get a copy (one time only)
+git clone https://github.com/idocohenman-del/rt-systems-lab.git
 cd rt-systems-lab
-
-# 1. Start a repository and tell Git who you are (one time only)
-git init
 git config user.name "Ido Cohen"
 git config user.email "Idocohen220@gmail.com"
 
-# 2. Keep build output out of the repo (.gitignore is already included)
-cat .gitignore
+# 2. Make a change, then commit it in a small, logical step
+git status
+git add src/periodic_task.cpp
+git commit -m "Add CPU affinity option to PeriodicTask"
 
-# 3. Commit in logical steps. This tells a story and is good practice.
-git add CMakeLists.txt include/rtlab/latency_stats.hpp src/latency_stats.cpp
-git commit -m "Add latency statistics (min/avg/p99/max, deadline misses)"
-
-git add include/rtlab/periodic_task.hpp src/periodic_task.cpp apps/rt_tasks.cpp
-git commit -m "Add periodic SCHED_FIFO tasks with absolute-time scheduling"
-
-git add include/rtlab/ipc_pipe.hpp src/ipc_pipe.cpp apps/ipc_demo.cpp
-git commit -m "Add producer/consumer IPC over a POSIX pipe"
-
-git add include/rtlab/telemetry.hpp src/telemetry.cpp include/rtlab/tcp.hpp src/tcp.cpp apps/tcp_*.cpp
-git commit -m "Add framed TCP/IP telemetry client and server"
-
-git add include/rtlab/topic_bus.hpp apps/pubsub_demo.cpp
-git commit -m "Add DDS-inspired typed publish-subscribe bus with history QoS"
-
-git add tests/
-git commit -m "Add unit tests for all modules"
-
-git add .
-git commit -m "Add README, UML diagram, RTOS notes and learning guide"
-
-# 4. On github.com: New repository -> name it rt-systems-lab -> Public ->
-#    do NOT add a README (you already have one) -> Create.
-
-# 5. Connect and push
-git branch -M main
-git remote add origin https://github.com/idocohenman-del/rt-systems-lab.git
-git push -u origin main
+# 3. Publish it
+git push
 ```
 
 GitHub will ask you to sign in. For HTTPS pushes it wants a **personal access token** rather than your password (Settings → Developer settings → Personal access tokens).
+
+Good habit: one commit per idea, with a message that says *what* changed and *why*. Reviewers and interviewers do read commit history.
 
 **Useful everyday commands:** `git status` shows what changed, `git diff` shows the exact changes, `git log --oneline` shows the history, `git checkout -b feature-x` makes a branch, and `git restore file` undoes uncommitted edits.
 
