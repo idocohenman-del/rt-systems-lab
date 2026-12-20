@@ -1,5 +1,7 @@
 # Real-Time Systems Lab (C++17, Linux)
 
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white) ![Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black) ![CMake](https://img.shields.io/badge/build-CMake-064F8C?logo=cmake&logoColor=white) ![Tests](https://img.shields.io/badge/tests-19%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 A hands-on study project in **real-time and embedded-style software** in modern C++. It has periodic prioritised threads, inter-process communication, framed TCP/IP telemetry, and a DDS-inspired publish-subscribe bus, with unit tests for each part.
 
 It was built to learn the programming model used in mission computers and avionics software. It runs on standard Linux, not on a certified RTOS. See [docs/rtos-notes.md](docs/rtos-notes.md) for how the two differ.
@@ -33,7 +35,7 @@ classDiagram
     Topic *-- QoS
 ```
 
-The full diagram, with fields and methods, is in [docs/uml.md](docs/uml.md).
+The full diagram, with fields and methods, is in [docs/uml.md](docs/uml.md). Module responsibilities and data flow are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Build, run, test
 
@@ -172,6 +174,10 @@ LEARN.md         guided walk-through
 - The pub-sub bus is **DDS-inspired**, not a DDS implementation: it has no network discovery and no RTPS.
 - The project runs on Linux, not on VxWorks or INTEGRITY, and has no BSP work. Those are covered as study notes in `docs/rtos-notes.md`.
 - Tests use a small self-written, GoogleTest-style framework, so the project builds with no external dependencies.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Author
 
